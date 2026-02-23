@@ -34,7 +34,7 @@ Uygulamayı derlemekle uğraşmadan hemen denemek isterseniz:
 2. En güncel `AirDesktop_Setup.exe` dosyasını indirin.
 3. Çift tıklayarak saniyeler içinde kurulumu tamamlayın. (Gerekli tüm Windows App SDK bileşenleri otomatik olarak ayarlanır).
 
-NOT: Uygulama şu anda resmi olarak sadece Türkçe dilini desteklemektedir.
+NOT: Uygulama şu anda resmi olarak sadece Türkçe dilini desteklemektedir.  
 NOTE: The application currently officially supports only the Turkish language.
 
 ---
