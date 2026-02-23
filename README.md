@@ -54,7 +54,7 @@ Projeyi kendi makinenizde derlemek ve geliştirmek istiyorsanız (Lisans şartla
 ### Çalıştırma
 ```bash
 # Depoyu klonlayın
-git clone [https://github.com/RRechz/AirDesktop.git](https://github.com/RRechz/AirDesktop.git)
+git clone https://github.com/RRechz/AirDesktop.git
 
 # Klasöre girin
 cd AirDesktop
