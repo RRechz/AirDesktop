@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Page
+    x:Class="AirDesktop.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="40" Spacing="24" MaxWidth="800" HorizontalAlignment="Left">
+            
+            <TextBlock Text="Ayarlar" FontSize="36" FontWeight="Bold" FontFamily="Segoe UI Variable Display"/>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
+                    CornerRadius="8"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    Padding="24">
+                
+                <StackPanel Spacing="16">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Yapay Zeka (Kai) Yapılandırması" FontSize="20" FontWeight="SemiBold"/>
+                        <TextBlock Text="Kai asistanının çalışabilmesi ve notlarınızı analiz edebilmesi için geçerli bir Google Gemini API anahtarına ihtiyacınız var."
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" 
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+
+                    <TextBox Header="Gemini API Anahtarı" 
+                             Text="{Binding GeminiApiKey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                             PlaceholderText="AIzaSy..." 
+                             Width="450" 
+                             HorizontalAlignment="Left"
+                             IsSpellCheckEnabled="False"/>
+                    
+                    <ComboBox Header="Gemini Modeli"
+                              ItemsSource="{Binding AvailableGeminiModels}"
+                              SelectedItem="{Binding SelectedGeminiModel, Mode=TwoWay}"
+                              Width="450"
+                              HorizontalAlignment="Left"
+                              Margin="0,8,0,0"/>
+                    
+                    <Button x:Name="SaveButton" 
+                            Content="Ayarları Kaydet" 
+                            Style="{StaticResource AccentButtonStyle}" 
+                            Click="SaveButton_Click"
+                            Margin="0,16,0,0"
+                            Padding="16,8"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
+                    CornerRadius="8"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    Padding="24"
+                    Margin="0,8,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <Border Grid.Column="0" Width="80" Height="80" CornerRadius="16" Background="{ThemeResource AccentFillColorDefaultBrush}" VerticalAlignment="Top" Margin="0,0,24,0">
+                        <FontIcon Glyph="&#xE82E;" FontSize="36" Foreground="White" />
+                    </Border>
+
+                    <StackPanel Grid.Column="1" Spacing="12">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="AirDesktop" FontSize="24" FontWeight="Bold" FontFamily="Segoe UI Variable Display"/>
+                            <TextBlock Text="Sürüm 0.1.0 BETA" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        </StackPanel>
+                        
+                        <TextBlock Text="AirEcosystem'in bir parçası olarak, AirDesktop, masaüstü deneyiminizi yapay zeka destekli asistan özellikleriyle zenginleştiren bir uygulamadır. Kai asistanı, notlarınızı analiz ederek size kişiselleştirilmiş öneriler sunar ve günlük görevlerinizi kolaylaştırır."
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" MaxWidth="500" HorizontalAlignment="Left"/>
+                        
+                        <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="0,8,0,8" MaxWidth="500" HorizontalAlignment="Left"/>
+
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Geliştirici" FontWeight="SemiBold" FontSize="14"/>
+                            <TextBlock Text="Mustafa Burak &quot;RRechz&quot; Özcan" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            
+                            <HyperlinkButton Content="Powered by AirConnect from AirEcosystem" 
+                                             NavigateUri="https://github.com/RRechz" 
+                                             Margin="-12,4,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Page
+    x:Class="AirDesktop.Views.SyncPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Padding="40">
+            <StackPanel Spacing="32" MaxWidth="900" HorizontalAlignment="Left">
+                
+                <StackPanel Spacing="8">
+                    <TextBlock Text="AirConnect Merkezi" FontSize="36" FontWeight="Bold" FontFamily="Segoe UI Variable Display"/>
+                    <TextBlock Text="Cihazlarınız arasındaki yerel veri köprüsünü buradan yönetin." FontSize="16" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                </StackPanel>
+
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="24">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <Border Grid.Column="0" Background="{ThemeResource AccentFillColorDefaultBrush}" CornerRadius="8" Width="48" Height="48">
+                            <FontIcon Glyph="&#xE82E;" FontSize="24" Foreground="White" VerticalAlignment="Center"/>
+                        </Border>
+
+                        <StackPanel Grid.Column="1" Margin="20,0,0,0" VerticalAlignment="Center" Spacing="4">
+                            <TextBlock Text="AirConnect Ağı" FontWeight="SemiBold" FontSize="18"/>
+                            <TextBlock Text="Wi-Fi ve Hotspot üzerinden otomatik cihaz bulma ve canlı eşleşme" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        </StackPanel>
+
+                        <ToggleSwitch Grid.Column="2" IsOn="{Binding IsAirConnectEnabled, Mode=TwoWay}" VerticalAlignment="Center" Margin="0" MinWidth="0"/>
+                    </Grid>
+                </Border>
+
+                <Grid ColumnSpacing="24">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Background="{ThemeResource LayerFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="24">
+                        <StackPanel Spacing="16">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <FontIcon Glyph="&#xE8EA;" Foreground="{ThemeResource AccentFillColorDefaultBrush}" FontSize="20"/>
+                                <TextBlock Text="Bağlı Cihaz (AirNote)" FontWeight="SemiBold" FontSize="16"/>
+                            </StackPanel>
+                            
+                            <TextBlock Text="{Binding ConnectedPhoneIp, TargetNullValue='Bağlantı Bekleniyor...', FallbackValue='Bağlantı Bekleniyor...'}" 
+                                       FontSize="28" FontWeight="Bold" FontFamily="Segoe UI Variable Display"/>
+                            
+                            <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="0,4"/>
+                            
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE916;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                <TextBlock Text="Süre:" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="14"/>
+                                <TextBlock Text="{Binding ConnectionDurationText}" Foreground="{ThemeResource TextFillColorPrimaryBrush}" FontWeight="SemiBold" FontSize="14"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="1" Background="{ThemeResource LayerFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="24">
+                        <StackPanel Spacing="16">
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <FontIcon Glyph="&#xE8AB;" Foreground="{ThemeResource AccentFillColorDefaultBrush}" FontSize="20"/>
+                                <TextBlock Text="Eşleşen Notlar" FontWeight="SemiBold" FontSize="16"/>
+                            </StackPanel>
+                            
+                            <TextBlock Text="{Binding NoteList.Count}" FontSize="28" FontWeight="Bold" FontFamily="Segoe UI Variable Display"/>
+                            
+                            <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="0,4"/>
+                            
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE893;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                <TextBlock Text="Durum:" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontSize="14"/>
+                                <TextBlock Text="{Binding SyncStatusMessage}" Foreground="{ThemeResource TextFillColorPrimaryBrush}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis" MaxWidth="180"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

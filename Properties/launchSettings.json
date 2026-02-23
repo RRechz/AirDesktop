@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "AirDesktop (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "AirDesktop (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

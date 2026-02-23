@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Page
+    x:Class="AirDesktop.Views.NotesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="using:AirDesktop.Helpers" 
+    Background="Transparent">
+
+    <Grid ColumnSpacing="24">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="320"/> 
+            <ColumnDefinition Width="*"/>   
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Button Grid.Row="0" Content="+ Yeni Not Ekle" Command="{Binding AddNewNoteCommand}" HorizontalAlignment="Stretch" Margin="0,0,0,16" Padding="0,12" CornerRadius="8" Style="{StaticResource AccentButtonStyle}"/>
+
+            <ListView Grid.Row="1" ItemsSource="{Binding NoteList}" SelectedItem="{Binding ActiveNote, Mode=TwoWay}" SelectionMode="Single">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Padding="16" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8" Margin="0,0,0,12" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                            
+                            <Border Background="{ThemeResource LayerFillColorAltBrush}" HorizontalAlignment="Left" Padding="8,4" CornerRadius="4" Margin="0,0,0,8">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <FontIcon Glyph="&#xE8B7;" FontSize="12" Foreground="{ThemeResource AccentFillColorDefaultBrush}"/>
+                                    <TextBlock Text="{Binding FolderName, FallbackValue='Tüm Notlar'}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,4"/>
+                            <TextBlock Text="{Binding Content}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" MaxLines="2"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Grid>
+
+        <Grid Grid.Column="1" Padding="0,8,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,-8,0,0">
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="12,0,0,0">
+                        <FontIcon Glyph="&#xE8B7;" FontSize="12" Foreground="{ThemeResource AccentFillColorDefaultBrush}"/>
+                        <TextBox Text="{Binding ActiveNote.FolderName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                 PlaceholderText="Klasör (Örn: İş, Okul...)" 
+                                 FontSize="13" FontWeight="SemiBold" 
+                                 Foreground="{ThemeResource AccentFillColorDefaultBrush}"
+                                 BorderThickness="0" Background="Transparent" Padding="0" MinHeight="24"
+                                 LostFocus="Editor_LostFocus"/>
+                    </StackPanel>
+                    <TextBox Text="{Binding ActiveNote.Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                             PlaceholderText="Not Başlığı..." 
+                             FontSize="28" FontWeight="Bold" 
+                             BorderThickness="0" Background="Transparent" Padding="12,0,0,0" MinHeight="40"
+                             LostFocus="Editor_LostFocus"/>
+                </StackPanel>
+                         
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" Margin="0,0,8,0">
+                    
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="0,0,16,0" Visibility="{Binding PhoneConnectedVisibility}">
+                        <Ellipse Width="10" Height="10" Fill="#107C10" />
+                        <TextBlock Text="Cihaz Bağlı" FontSize="12" FontWeight="SemiBold" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                    </StackPanel>
+
+                    <Button Command="{Binding SendNoteToPhoneCommand}" Visibility="{Binding PhoneConnectedVisibility}" ToolTipService.ToolTip="Bu notu telefona (AirNote) gönder" Background="Transparent" BorderThickness="0">
+                        <FontIcon Glyph="&#xE8EA;" Foreground="{ThemeResource AccentFillColorDefaultBrush}"/>
+                    </Button>
+
+                    <Button x:Name="EditModeBtn" Command="{Binding ToggleEditModeCommand}" Visibility="{Binding PreviewVisibility}" ToolTipService.ToolTip="Düzenle" Background="Transparent" BorderThickness="0">
+                        <FontIcon Glyph="&#xE70F;" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                    </Button>
+                    <Button Command="{Binding ToggleEditModeCommand}" Visibility="{Binding EditVisibility}" ToolTipService.ToolTip="Önizleme" Background="Transparent" BorderThickness="0">
+                        <FontIcon Glyph="&#xE8A6;" Foreground="{ThemeResource AccentFillColorDefaultBrush}"/>
+                    </Button>
+
+                    <Button Command="{Binding ToggleMinimalAiCommand}" Background="Transparent" BorderThickness="0" ToolTipService.ToolTip="Yapay Zeka (Kai) ile düzenle (@)">
+                        <FontIcon Glyph="&#xE156;" Foreground="{ThemeResource AccentFillColorDefaultBrush}"/>
+                    </Button>
+
+                    <Button Command="{Binding DeleteNoteCommand}" Background="Transparent" BorderThickness="0" ToolTipService.ToolTip="Bu notu sil">
+                        <FontIcon Glyph="&#xE74D;" Foreground="#E81123"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <StackPanel Grid.Row="1" Visibility="{Binding EditVisibility}" Orientation="Horizontal" Spacing="4" Margin="12,0,0,12" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,0,0,1" Padding="0,0,0,8">
+                <Button Background="Transparent" BorderThickness="0" ToolTipService.ToolTip="Kalın" Click="BtnBold_Click"><TextBlock Text="B" FontWeight="Bold" FontSize="16"/></Button>
+                <Button Background="Transparent" BorderThickness="0" ToolTipService.ToolTip="İtalik" Click="BtnItalic_Click"><TextBlock Text="I" FontStyle="Italic" FontFamily="Georgia" FontSize="16"/></Button>
+                <Border Width="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="8,4"/>
+                <Button Background="Transparent" BorderThickness="0" ToolTipService.ToolTip="Büyük Başlık" Click="BtnH1_Click"><TextBlock Text="H1" FontWeight="Bold" FontSize="14"/></Button>
+                <Button Background="Transparent" BorderThickness="0" ToolTipService.ToolTip="Orta Başlık" Click="BtnH2_Click"><TextBlock Text="H2" FontWeight="Bold" FontSize="14"/></Button>
+                <Border Width="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="8,4"/>
+                <Button Background="Transparent" BorderThickness="0" ToolTipService.ToolTip="Madde İşareti" Click="BtnList_Click"><FontIcon Glyph="&#xE14C;" FontSize="14"/></Button>
+                <Button Background="Transparent" BorderThickness="0" ToolTipService.ToolTip="Kod Bloğu" Click="BtnCode_Click"><TextBlock Text="&lt; &gt;" FontFamily="Consolas" FontSize="14" FontWeight="Bold"/></Button>
+            </StackPanel>
+
+            <Grid Grid.Row="2">
+                <ScrollViewer Visibility="{Binding PreviewVisibility}" Background="Transparent" Tapped="PreviewArea_Tapped" KeyDown="PreviewArea_KeyDown">
+                    <TextBlock helpers:MarkdownHelper.Text="{Binding ActiveNote.Content}" TextWrapping="Wrap" FontSize="16" Margin="12,8,0,0" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                </ScrollViewer>
+
+                <TextBox x:Name="ContentEditor" Visibility="{Binding EditVisibility}"
+                         Text="{Binding ActiveNote.Content, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                         PlaceholderText="Notunuzu buraya yazmaya başlayın veya Kai'yi çağırmak için @ yazın..." 
+                         AcceptsReturn="True" TextWrapping="Wrap" VerticalAlignment="Stretch"
+                         BorderThickness="0" Background="Transparent" FontSize="16"
+                         LostFocus="Editor_LostFocus"
+                         TextChanged="Editor_TextChanged"/> 
+
+                <TeachingTip x:Name="EditHintTip"
+                             Target="{x:Bind EditModeBtn}"
+                             Title="Önizleme Modu"
+                             Subtitle="Yazı yazmak veya değişiklik yapmak için 'Düzenle' moduna geçmelisiniz."
+                             PreferredPlacement="Bottom"/>
+
+                <Border CornerRadius="24" Padding="8" BorderThickness="1" 
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,32"
+                        Width="500"
+                        Visibility="{Binding MinimalAiVisibility}">
+                    
+                    <Border.Background>
+                        <AcrylicBrush TintColor="Black" TintOpacity="0.6" FallbackColor="#1C1C1C"/>
+                    </Border.Background>
+                    
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <FontIcon Grid.Column="0" Glyph="&#xE156;" Foreground="{ThemeResource AccentFillColorDefaultBrush}" Margin="8,0,12,0" FontSize="18"/>
+                        <TextBox x:Name="KaiInputBox" Grid.Column="1" 
+                                 Text="{Binding MinimalAiInput, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 PlaceholderText="Kai'ye bu notu nasıl düzenlemesi gerektiğini söyle..." 
+                                 BorderThickness="0" Background="Transparent" VerticalAlignment="Center"
+                                 KeyDown="KaiInputBox_KeyDown"/>
+                        <Button Grid.Column="2" Command="{Binding SendMinimalAiCommand}" Style="{StaticResource AccentButtonStyle}" CornerRadius="16" Width="32" Height="32" ToolTipService.ToolTip="Uygula">
+                            <FontIcon Glyph="&#xE122;" FontSize="12"/> 
+                        </Button>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</Page>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Page
+    x:Class="AirDesktop.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="Transparent">
+
+    <Grid>
+        <NavigationView x:Name="NavView" 
+                        PaneDisplayMode="LeftCompact" 
+                        IsSettingsVisible="True"
+                        Background="Transparent"
+                        SelectionChanged="NavView_SelectionChanged" 
+                        Loaded="NavView_Loaded">
+            
+            <NavigationView.MenuItems>
+                <NavigationViewItem Content="Notlarım" Tag="Notes" Icon="Document" />
+                <NavigationViewItem Content="Kai Asistan" Tag="Kai" Icon="Message" />
+                <NavigationViewItem Content="AirConnect" Tag="Sync" Icon="Sync" />
+            </NavigationView.MenuItems>
+
+            <Frame x:Name="ContentFrame" Padding="24" />
+        </NavigationView>
+    </Grid>
+</Page>

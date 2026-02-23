@@ -1,0 +1,23 @@
+# BİNARY VE DERLEME DOSYALARI
+[Bb]in/
+[Oo]bj/
+
+# VİSUAL STUDİO VE VS CODE ARTIKLARI
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# YEREL VERİLER VE YAPILANDIRMALAR (ÇOK ÖNEMLİ)
+notes.json
+chat_history.json
+settings.json
+*.env
+
+# KURULUM ÇIKTILARI VE INNO SETUP ARTIKLARI
+Output/
+*.exe
+*.msi
+*.msix
